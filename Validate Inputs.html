@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<p>Enter your age and Name to validate and click Submit:</p>
+
+<input id="id" type="number" min="18" max="100" required>
+
+<p id="Age"></p>
+
+<form name="myForm" onsubmit="return validateForm()">
+    Name: <input type="text" name="fname">
+    <input type="submit" value="Submit">
+</form>
+
+<p id="message"></p>
+
+<script>
+function validateForm() {
+var x = document.forms["myForm"]["fname"].value;
+if (x == "") {
+alert("Name must be filled out");
+return false;
+}
+}
+
+function myFunction() {
+var inpobj = document.getElementById("id");
+
+if (!inpobj.checkValidity()) {
+document.getElementById("Age").innerHTML = inpobj.validationMessage;
+} else {
+document.getElementById("Age").innerHTML = "Input OK";
+}
+}
+</script>
+
+</body>
+
+</html>
